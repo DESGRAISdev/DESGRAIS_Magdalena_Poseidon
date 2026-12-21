@@ -1,15 +1,16 @@
 package com.nnk.springboot.domain;
 
-import org.springframework.beans.factory.annotation.Required;
-
-import javax.persistence.*;
-import javax.validation.constraints.Digits;
-import javax.validation.constraints.NotBlank;
-import java.sql.Date;
-import java.sql.Timestamp;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "bidlist")
 public class BidList {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "BidListId")
+    private Integer bidListId;
+
     // TODO: Map columns in data table BIDLIST with corresponding java fields
 }
+
