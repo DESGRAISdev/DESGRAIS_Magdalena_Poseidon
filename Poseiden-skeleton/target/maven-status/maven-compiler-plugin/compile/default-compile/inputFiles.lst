@@ -1,12 +1,15 @@
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\controllers\HomeController.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\domain\Trade.java
+C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\service\BidListService.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\domain\CurvePoint.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\repositories\RuleNameRepository.java
+C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\service\CurvePointService.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\controllers\LoginController.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\controllers\UserController.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\repositories\RatingRepository.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\controllers\TradeController.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\controllers\RatingController.java
+C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\service\RatingService.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\domain\Rating.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\domain\User.java
 C:\dev\poseidon\Poseiden-skeleton\src\main\java\com\nnk\springboot\controllers\RuleNameController.java

@@ -1,4 +1,5 @@
 com\nnk\springboot\repositories\RatingRepository.class
+com\nnk\springboot\service\BidListService.class
 com\nnk\springboot\Application.class
 com\nnk\springboot\domain\User.class
 com\nnk\springboot\controllers\RatingController.class
@@ -12,9 +13,11 @@ com\nnk\springboot\repositories\UserRepository.class
 com\nnk\springboot\controllers\UserController.class
 com\nnk\springboot\controllers\TradeController.class
 com\nnk\springboot\domain\RuleName.class
+com\nnk\springboot\services\CurvePointService.class
 com\nnk\springboot\domain\Rating.class
 com\nnk\springboot\controllers\RuleNameController.class
 com\nnk\springboot\domain\CurvePoint.class
+com\nnk\springboot\services\RatingService.class
 com\nnk\springboot\controllers\HomeController.class
 com\nnk\springboot\controllers\BidListController.class
 com\nnk\springboot\repositories\CurvePointRepository.class
