@@ -1,7 +1,8 @@
-package com.nnk.springboot.controllers;
+package com.nnk.springboot.controller;
 
+import com.nnk.springboot.controllers.CurveController;
 import com.nnk.springboot.domain.CurvePoint;
-import com.nnk.springboot.services.CurvePointService;
+import com.nnk.springboot.service.CurvePointService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;

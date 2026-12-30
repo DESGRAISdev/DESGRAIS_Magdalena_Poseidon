@@ -2,67 +2,112 @@ package com.nnk.springboot.controller;
 
 import com.nnk.springboot.controllers.BidListController;
 import com.nnk.springboot.domain.BidList;
-import com.nnk.springboot.repositories.BidListRepository;
+import com.nnk.springboot.service.BidListService;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.ui.ExtendedModelMap;
-import org.springframework.ui.Model;
-import org.springframework.validation.BeanPropertyBindingResult;
-import org.springframework.validation.BindingResult;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@ExtendWith(MockitoExtension.class)
+@WebMvcTest(controllers = BidListController.class, excludeAutoConfiguration = {
+        org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration.class
+})
 class BidListControllerTest {
 
-    @Mock
-    private BidListRepository bidListRepository;
+    @Autowired
+    private MockMvc mockMvc;
 
-    @InjectMocks
-    private BidListController bidListController;
+    @MockBean
+    private BidListService bidListService;
 
     @Test
-    void home_shouldReturnListViewWithBidLists() {
-        BidList bid = new BidList("Account Test", "Type Test", 10d);
-        when(bidListRepository.findAll()).thenReturn(List.of(bid));
-        Model model = new ExtendedModelMap();
+    void home_shouldReturnListViewWithBidLists() throws Exception {
+        BidList bid = new BidList("Account", "Type", 10d);
+        bid.setBidListId(1);
+        when(bidListService.findAll()).thenReturn(List.of(bid));
 
-        String view = bidListController.home(model);
-
-        assertEquals("bidList/list", view);
-        assertEquals(List.of(bid), model.getAttribute("bidLists"));
-        verify(bidListRepository, times(1)).findAll();
+        mockMvc.perform(get("/bidList/list"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("bidList/list"))
+                .andExpect(model().attributeExists("bidLists"));
     }
 
     @Test
-    void validate_whenValidBid_shouldSaveAndRedirect() {
-        BidList bid = new BidList("Account Test", "Type Test", 10d);
-        BindingResult result = new BeanPropertyBindingResult(bid, "bidList");
-        Model model = new ExtendedModelMap();
-
-        String view = bidListController.validate(bid, result, model);
-
-        assertEquals("redirect:/bidList/list", view);
-        verify(bidListRepository, times(1)).save(bid);
+    void addBidForm_shouldReturnAddView() throws Exception {
+        mockMvc.perform(get("/bidList/add"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("bidList/add"));
     }
 
     @Test
-    void validate_whenErrors_shouldReturnAddViewWithoutSaving() {
-        BidList bid = new BidList("", "Type Test", 10d);
-        BindingResult result = new BeanPropertyBindingResult(bid, "bidList");
-        result.rejectValue("account", "NotBlank", "Account is mandatory");
-        Model model = new ExtendedModelMap();
+    void validate_whenValidBid_shouldSaveAndRedirect() throws Exception {
+        when(bidListService.save(any(BidList.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        String view = bidListController.validate(bid, result, model);
+        mockMvc.perform(post("/bidList/validate")
+                        .param("account", "Account")
+                        .param("type", "Type")
+                        .param("bidQuantity", "10.0"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/bidList/list"));
 
-        assertEquals("bidList/add", view);
-        verify(bidListRepository, never()).save(any());
+        verify(bidListService).save(any(BidList.class));
+    }
+
+    @Test
+    void validate_whenInvalidBid_shouldReturnAddView() throws Exception {
+        mockMvc.perform(post("/bidList/validate")
+                        .param("account", "")
+                        .param("type", "")
+                        .param("bidQuantity", ""))
+                .andExpect(status().isOk())
+                .andExpect(view().name("bidList/add"));
+
+        verify(bidListService, never()).save(any());
+    }
+
+    @Test
+    void showUpdateForm_shouldPopulateModel() throws Exception {
+        BidList bid = new BidList("Account", "Type", 10d);
+        bid.setBidListId(1);
+        when(bidListService.findById(1)).thenReturn(bid);
+
+        mockMvc.perform(get("/bidList/update/1"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("bidList/update"))
+                .andExpect(model().attributeExists("bidList"));
+    }
+
+    @Test
+    void updateBid_shouldRedirectToList() throws Exception {
+        mockMvc.perform(post("/bidList/update/1")
+                        .param("account", "Account2")
+                        .param("type", "Type2")
+                        .param("bidQuantity", "20.0"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/bidList/list"));
+
+        verify(bidListService).save(any(BidList.class));
+    }
+
+    @Test
+    void deleteBid_shouldCallServiceAndRedirect() throws Exception {
+        BidList bid = new BidList("Account", "Type", 10d);
+        bid.setBidListId(1);
+        when(bidListService.findById(1)).thenReturn(bid);
+
+        mockMvc.perform(get("/bidList/delete/1"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/bidList/list"));
+
+        verify(bidListService).delete(any(BidList.class));
     }
 }
+
 
